@@ -19,6 +19,14 @@
   ],
   "notes": [
     {
+      "id": "aeb26af3-0ae7-4e5a-aa5f-c8bff12df914",
+      "title": "python包",
+      "content": "可以被 `import`的文件夹；它要同时满足两件事：① 这个文件夹被 Python 识别为包；② 这个文件夹的父目录在 `sys.path` 里（拼接查询）。\n\n## 1. 怎么建立带 `__init__.py` 的包\n\n直接在文件夹里新建这个文件就行，甚至可以是空文件：\n\n```\nmkdir demo_python_pkg\ntouch demo_python_pkg/__init__.py\ntouch demo_python_pkg/python_node.py\n```\n\n`__init__.py` 的作用：\n\n- 传统上标记 “这是一个 Python 包”；\n- 里面可以写代码，`import` 这个包的时候会自动执行；\n",
+      "branch": "714485d6-8fcb-4516-89c7-3ba02e7cb736",
+      "createdAt": "2026-12-07T08:36:29.876Z",
+      "updatedAt": "2026-12-07T08:36:29.876Z"
+    },
+    {
       "id": "ecc5a663-7521-42ec-acae-22ea5c81b151",
       "title": "头文件与库文件 2026",
       "content": "```\n源代码 (.cpp + .h)\n    │  ① 预处理：#include 文本插入、宏展开\n    ▼\n翻译单元\n    │  ② 编译：每个 .cpp 独立编译成 .o/.obj（靠头文件确认外部符号长什么样）\n    ▼\n目标文件 .o/.obj  +  静态库 .a/.lib  +  动态库信息\n    │  ③ 链接：把函数调用和真正的实现地址对接，拼成可执行文件\n    ▼\na.exe / a.out（运行时再按需加载 .so/.dll）\n```\n\n如果只 include 了头文件却没有链接对应的库，编译能过，但链接阶段会报经典的 `undefined reference`（Linux）/ `unresolved external symbol`（Windows）\n\n### `#include \"math_utils.h\"`\n1. **写这行 `#include` 的那个文件所在的目录**（关键，下面所有坑都围绕它）；\n2. 编译器命令行 `-I` 指定的目录列表；\n3. 系统默认头文件目录（如 `/usr/include`、`/usr/local/include`）。\n\n而 `#include <xxx>` **直接跳过第 1 步**，从 `-I` 列表开始找。\n\n重要纠正一个容易误解的点：\n不是 `\"` 就一定是相对路径、`<>` 就绝对不能写相对路径；只是搜索顺序策略不同。\n比如 `#include <opencv2/opencv.hpp>` 里面也带斜杠，是相对于库的 include 根目录。",
