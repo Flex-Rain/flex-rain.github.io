@@ -19,6 +19,14 @@
   ],
   "notes": [
     {
+      "id": "ef74b524-9057-4ed5-bf9f-772ea184bd5e",
+      "title": "ament_prefix_path pythonpath",
+      "content": "### 情况 1：用 `python -m` 启动\n\n只要 `PYTHONPATH` 里面包含 `site-packages` 那一层（`source install/setup.bash` 就会把它加进去）：\n\n```\npython -m demo_python_pkg.python_node\n```\n\n✅ 正常跑，完全不碰 `AMENT_PREFIX_PATH`。\n\n### 情况 2：直接运行 console_scripts 生成的那个包装脚本\n\n也就是 `install/demo_python_pkg/bin/python_node`：\n前提同样是 `PYTHONPATH` 正确，能让 `distribution()` 找到这个发行包元数据。\n\n```\n./install/demo_python_pkg/bin/python_node\n```\n\n✅ 也能跑，不需要 `AMENT_PREFIX_PATH`。\n\n### 情况 3：只改 `AMENT_PREFIX_PATH`，但是 `PYTHONPATH` 不对\n\n就算你把这个路径塞进 `AMENT_PREFIX_PATH`，Python 还是找不到模块、找不到发行包元数据，启动会报错。\n\n### 反过来：`source install/setup.bash` 干了两件事\n\n1. 填充 `AMENT_PREFIX_PATH`：供 `ros2 run` 等 ROS 命令查找包；\n2. 填充 `PYTHONPATH`：供 Python 加载模块、entry point 元数据。\n\n### 一句话总结\n\n`AMENT_PREFIX_PATH` 是 ROS 命令的 “索引表”；Python 代码本身跑起来靠 `PYTHONPATH`。\n所以：不用 `ros2 run`，只要 `PYTHONPATH` 正确，就可以运行，不需要动 `AMENT_PREFIX_PATH`。\n只需要记住「包名 + 程序名」。\n\n但是要分清两件独立的事：\n\n1. **ROS 工具层面（ros2 run）**：靠 `AMENT_PREFIX_PATH` 定位到这个可执行文件在哪；\n2. **Python 解释器层面（真正跑起来）**：找到脚本之后，脚本内部加载模块、entry point 元数据，依然依赖 `PYTHONPATH`，这个是 `AMENT_PREFIX_PATH` 管不到的。",
+      "branch": "714485d6-8fcb-4516-89c7-3ba02e7cb736",
+      "createdAt": "2026-12-07T09:28:35.488Z",
+      "updatedAt": "2026-12-07T09:28:35.488Z"
+    },
+    {
       "id": "a55f19c3-db6e-42c7-bdc6-94a60be93c6a",
       "title": "python  pkg.a的过程",
       "content": "查找逻辑（`import` 和 `-m` 共用同一套）\nPython 循环遍历 `sys.path` 里每一个目录：\n\n- 拿这个目录，拼接上第一段名字 `demo_python_pkg`\n- 看这里有没有符合条件的包（文件夹 + `__init__.py` / 命名空间包）\n- 如果找到了，再继续往后找下一段 `python_node`\n- 全部匹配成功，才加载模块；遍历完都找不到 → `ModuleNotFoundError`",
