@@ -21,10 +21,10 @@
     {
       "id": "fe83e2f1-ac17-4c00-9187-90bca468efab",
       "title": "python 与 python -m",
-      "content": "python xxx.py（文件优先）​：把执行文件所在的目录当成搜索起点放进 sys.path[0]——因为\"文件就在这个目录，那这个目录的东西应该能被 import 到。 支持直接import同级目录下源文件 \n• python -m xxx（模块优先）​：-m 把 cwd 放进 sys.path[0]，支持 from . import xx",
+      "content": "python xxx.py（文件优先）​：把执行文件所在的目录当成搜索起点放进 sys.path[0]——因为\"文件就在这个目录，那这个目录的东西应该能被 import 到。 支持直接import同级目录下源文件 \n• python -m xxx（模块优先）​：-m 把 cwd 放进 sys.path[0]，支持 from . import xx\n\n**可以自动执行包的 `__main__.py`**\n如果写 `python -m demo_python_pkg`，Python 会去找 `demo_python_pkg/__main__.py` 运行，这也是 `-m` 独有的能力。",
       "branch": "714485d6-8fcb-4516-89c7-3ba02e7cb736",
       "createdAt": "2026-12-07T08:44:46.041Z",
-      "updatedAt": "2026-12-07T08:44:46.041Z"
+      "updatedAt": "2026-12-07T08:47:12.417Z"
     },
     {
       "id": "8c9c4248-1419-4ea1-8f40-9fc39b5c57a0",
