@@ -19,6 +19,14 @@
   ],
   "notes": [
     {
+      "id": "a55f19c3-db6e-42c7-bdc6-94a60be93c6a",
+      "title": "python  pkg.a的过程",
+      "content": "查找逻辑（`import` 和 `-m` 共用同一套）\nPython 循环遍历 `sys.path` 里每一个目录：\n\n- 拿这个目录，拼接上第一段名字 `demo_python_pkg`\n- 看这里有没有符合条件的包（文件夹 + `__init__.py` / 命名空间包）\n- 如果找到了，再继续往后找下一段 `python_node`\n- 全部匹配成功，才加载模块；遍历完都找不到 → `ModuleNotFoundError`",
+      "branch": "714485d6-8fcb-4516-89c7-3ba02e7cb736",
+      "createdAt": "2026-12-07T09:17:32.821Z",
+      "updatedAt": "2026-12-07T09:17:32.821Z"
+    },
+    {
       "id": "fe83e2f1-ac17-4c00-9187-90bca468efab",
       "title": "python 与 python -m",
       "content": "python xxx.py（文件优先）​：把执行文件所在的目录当成搜索起点放进 sys.path[0]——因为\"文件就在这个目录，那这个目录的东西应该能被 import 到。 支持直接import同级目录下源文件 \n• python -m xxx（模块优先）​：-m 把 cwd 放进 sys.path[0]，支持 from . import xx\n\n**可以自动执行包的 `__main__.py`**\n如果写 `python -m demo_python_pkg`，Python 会去找 `demo_python_pkg/__main__.py` 运行，这也是 `-m` 独有的能力。",
