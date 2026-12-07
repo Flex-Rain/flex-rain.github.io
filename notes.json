@@ -19,6 +19,14 @@
   ],
   "notes": [
     {
+      "id": "8c9c4248-1419-4ea1-8f40-9fc39b5c57a0",
+      "title": "sys.path- pythonpath- path",
+      "content": "`sys.path` 是 Python 解释器启动后，保存在内存里的**模块搜索路径列表**\n\nPython 执行 `import xxx` 的规则：按顺序遍历 `sys.path` 里每一条目录，去里面找能不能匹配这个包 / 模块；遍历完都找不到 → `ModuleNotFoundError`\n\n### `sys.path` 里面一般包含哪些来源（顺序）\n\n1. **当前脚本所在目录**：如果你用 `python xxx.py` 按文件方式运行，脚本所在目录会被放到列表最前面；\n注意：不是你 shell 的 `pwd`，是被执行的 `.py` 文件所在位置。\n2. 由环境变量 `PYTHONPATH` 追加的目录（你 source ROS 环境时，就是在这里追加 site-packages）\n3. Python 内置的标准库路径（`/usr/lib/python3.10` 这类）\n4. 全局安装的 `site-packages`（pip 全局装包的地方）\n5. 虚拟环境对应的 site-packages（如果开了 venv）\n\n- `PATH`：shell 找可执行程序（命令）\n- `PYTHONPATH`：给 Python 启动时用来填充 `sys.path`\n- `sys.path`：Python 解释器真正用来 `import` 查找模块的表",
+      "branch": "714485d6-8fcb-4516-89c7-3ba02e7cb736",
+      "createdAt": "2026-12-07T08:40:56.731Z",
+      "updatedAt": "2026-12-07T08:40:56.731Z"
+    },
+    {
       "id": "aeb26af3-0ae7-4e5a-aa5f-c8bff12df914",
       "title": "python包",
       "content": "可以被 `import`的文件夹；它要同时满足两件事：① 这个文件夹被 Python 识别为包；② 这个文件夹的父目录在 `sys.path` 里（拼接查询）。\n\n## 1. 怎么建立带 `__init__.py` 的包\n\n直接在文件夹里新建这个文件就行，甚至可以是空文件：\n\n```\nmkdir demo_python_pkg\ntouch demo_python_pkg/__init__.py\ntouch demo_python_pkg/python_node.py\n```\n\n`__init__.py` 的作用：\n\n- 传统上标记 “这是一个 Python 包”；\n- 里面可以写代码，`import` 这个包的时候会自动执行；\n",
